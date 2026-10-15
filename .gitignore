@@ -1,0 +1,47 @@
+# --- secrets & credentials (NEVER commit) ---
+*.pem
+*.key
+!*.pub.key
+.gh_token
+*_token*
+.env
+.env.*
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+
+# --- node (if applicable later) ---
+node_modules/
+
+# --- media assets: too large for git; store outside or via LFS decision ---
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.m4v
+*.mpg
+*.mpeg
+*.webm
+*.wav
+*.mp3
+*.aac
+*.flac
+*.m4a
+*.prproj
+*.prproxy
+
+# --- editors / os ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

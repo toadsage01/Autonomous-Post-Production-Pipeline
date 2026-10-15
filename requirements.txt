@@ -1,0 +1,6 @@
+# creative-suites-ai-pipeline — python dependencies
+#
+# Currently EMPTY on purpose: no runtime dependencies yet (scripts/ci uses stdlib only).
+# Every future addition must be justified in the PR body ("Dependency justification"
+# section) and passes the dependency-audit workflow. When the first dependency lands,
+# enable the pip ecosystem in .github/dependabot.yml (see comment there).

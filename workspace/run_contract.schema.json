@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workspace/run_contract.schema.json",
+  "title": "Run Contract",
+  "description": "Contract every working session fills before producing a PR. See workspace/RUN_CONTRACT.md for semantics.",
+  "type": "object",
+  "required": [
+    "task_id",
+    "issue_ref",
+    "lane",
+    "objective",
+    "budget",
+    "permissions",
+    "risk_level",
+    "rollback_plan",
+    "evidence_links"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^T-[0-9]{4}[-\\w.]*$",
+      "description": "Stable task id, e.g. T-0007-health-check-scripts"
+    },
+    "issue_ref": {
+      "type": "string",
+      "description": "owner/repo#number, URL, or the literal 'direct'"
+    },
+    "lane": {
+      "type": "string",
+      "enum": [
+        "agents/01-hardware-compute",
+        "agents/02-media-intelligence",
+        "agents/03-editor-integration",
+        "agents/04-ops-assurance"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 10
+    },
+    "budget": {
+      "type": "object",
+      "required": ["max_cost_usd", "max_runtime_minutes"],
+      "additionalProperties": false,
+      "properties": {
+        "max_cost_usd": { "type": "number", "minimum": 0 },
+        "max_runtime_minutes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "required": ["filesystem", "network", "git"],
+      "additionalProperties": false,
+      "properties": {
+        "filesystem": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Glob paths the session may write"
+        },
+        "network": { "type": "boolean" },
+        "git": { "type": "boolean" }
+      }
+    },
+    "risk_level": { "type": "string", "enum": ["low", "medium", "high"] },
+    "rollback_plan": { "type": "string", "minLength": 10 },
+    "evidence_links": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

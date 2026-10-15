@@ -1,0 +1,45 @@
+name: Session Task
+description: One issue = one session = one PR. Filled by the owner or an agent on the owner's behalf.
+labels: [session-task]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: One sentence, verifiable outcome.
+      placeholder: "Add GPU health-check script with cron wrapper"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable list that proves the objective was met.
+      placeholder: "- script runs clean on the box\n- cron entry documented\n- HANDOFF.md updated"
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out-of-scope
+      description: What this task deliberately must NOT touch (anti-scope-creep).
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: true
+  - type: textarea
+    id: lane
+    attributes:
+      label: Owning lane
+      description: Which agent sub-tree owns the work.
+      placeholder: agents/01-hardware-compute
+    validations:
+      required: true

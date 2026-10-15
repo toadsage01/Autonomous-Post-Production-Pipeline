@@ -1,0 +1,12 @@
+# Dependabot — github-actions only for now.
+# pip ecosystem is intentionally NOT enabled until requirements.txt gains real
+# dependencies (empty manifest makes dependabot error). Add a `package-ecosystem: pip`
+# entry when the first dependency lands. (Tracked in ROADMAP Phase 1/2.)
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
