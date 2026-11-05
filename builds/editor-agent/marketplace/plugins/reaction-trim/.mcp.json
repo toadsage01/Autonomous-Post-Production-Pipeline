@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "reaction-trim": {
+      "command": "${EDITOR_AGENT_HOME}/../../.venv/bin/python",
+      "args": ["-m", "editor_agent.mcp_server"],
+      "env": { "PYTHONPATH": "${EDITOR_AGENT_HOME}" }
+    }
+  }
+}

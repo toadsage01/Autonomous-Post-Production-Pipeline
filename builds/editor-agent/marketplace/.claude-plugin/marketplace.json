@@ -1,0 +1,12 @@
+{
+  "name": "praper-post-production",
+  "owner": { "name": "Manas Ranjan" },
+  "metadata": { "description": "Tools for the Praper Media editor agent", "version": "0.2.0" },
+  "plugins": [
+    {
+      "name": "reaction-trim",
+      "source": "./plugins/reaction-trim",
+      "description": "Dead-stretch detection for raw reaction footage and editor-parity scoring, as an MCP server plus a review skill"
+    }
+  ]
+}

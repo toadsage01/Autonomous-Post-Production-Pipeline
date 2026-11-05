@@ -1,0 +1,9 @@
+# builds/editor-agent — spike v1. System deps: ffmpeg + ffprobe.
+# reactcut-pilot (detector tier) needs only these two:
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+# Claude agent loop + MCP server (mcp is installed by the SDK):
+claude-agent-sdk==0.2.178
+# dev
+pytest
+ruff

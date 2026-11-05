@@ -16,6 +16,24 @@ Entry template:
 
 ---
 
+## 2026-11-05 (UTC) — Spike v1: Claude arbitration over reactcut + editor-parity scoring
+
+- Issue: direct (owner intent in `scratchpad/scratchpad1.txt`: 75%-of-an-editor agent on Claude's harness)
+- PR: branch `editor-agent` (not merged)
+- What changed:
+  - `builds/editor-agent/` — spike v1: reactcut-pilot as detector (read-only), Claude Agent SDK tier that decides only low-confidence segments (signals + optional 6-frame contact sheets), speech guard, ground-truth parser for the editor's Premiere FCP7 XML, parity scorer (recall >= 0.75, false cuts <= 1%), runner reporting detector vs detector+agent, stdio MCP server, plugin marketplace (`reaction-trim`), Vercel status page, prep checklist README. 5 tests, lint clean.
+  - `results/synthetic-v1.json` — both arms recall 0.767 / 0 false cuts on the synthetic raw; agent reviewed 1 segment, confirmed the trim, 4 turns, ~$0.04.
+  - `.claude/hooks/session-start.sh` + `.claude/settings.json` — cloud sessions rebuild the root `.venv` from the repo.
+  - `DECISIONS/ADR-0003` (proposed); ADR index now lists 0002 and 0003.
+- ADRs touched: ADR-0003 (created, proposed).
+- Risks / follow-ups:
+  - Synthetic data only; the agent tier's value is unmeasured until a real raw + editor XML runs.
+  - Frames go to the Anthropic API when enabled; needs client-privacy sign-off (Q-O-3) or `--no-frames`.
+  - huggingface.co blocked in the cloud environment; ASR word snapping waits on network or the local box.
+- Next action: owner provides one trimmed raw + the editor's FCP7 XML export (see `builds/editor-agent/README.md` Preps §1).
+
+---
+
 ## 2026-11-05 (UTC) — November engineering builds + research, ready for owner review
 
 - Issue: direct (owner instruction: "update everything over there")

@@ -1,0 +1,6 @@
+{
+  "name": "reaction-trim",
+  "version": "0.2.0",
+  "description": "Dead-stretch detection for raw reaction footage (reactcut) and editor-parity scoring, as an MCP server plus a review skill",
+  "author": { "name": "Manas Ranjan" }
+}
