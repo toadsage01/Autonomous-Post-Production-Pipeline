@@ -1,0 +1,6 @@
+so were on route to build an autonomous agentic editor which could performing at the very least at 75% of a human editor that we have at in the company.  Now the 75% is the first early goal which would developed all the way to 100% and more and more. 
+
+So what i did before, tried out  few official plugins from adobe and from github, here on this page is also link to my github account and giving you access in read mode to this particular where you can understand the previous context that so far what I've worked on.
+
+https://github.com/toadsage01/Autonomous-Post-Production-Pipeline note that this is my personal github account, thus you shouldn't write to it or publicize in the internal organization either. Also important that write away you set up some tools, starting with harness - we'll be following claude's in build, then vercel for a web rendered page that i can see and give update with ,to my reporting manager.  there'll be other things that we'd need to to such as a mcp marketplace. Considering you might already have the access to those, you can set those up directly. and the goal triaged with calculated up to imperfections which i have cross verified, but enough to give you the intent, reverse engineering tools to scope some already implemented usages. 
+
