@@ -14,3 +14,12 @@ Purpose: **every significant conclusion we produce gets cross-checked against an
 - Log sources with enough detail to re-find them (tool, date, link/quote).
 - Never edit past entries; add corrective entries.
 - Divergence is not automatically a loss — the owner decides which side wins.
+
+## Formal research reports
+
+Full research documents commissioned by the owner live here alongside the comparator log:
+
+| Report | Date | Scope |
+|---|---|---|
+| `Praper_Media_Automated_Post-Production_Pipeline_Research_Report.pdf` | 2026-10-28 | Global NLE-automation landscape: commercial plugins (FireCut, AutoCut, Gling, TimeBolt, Opus Clip...), the open-source stack (WhisperX, Silero, PySceneDetect, auto-editor...), VLM tiers, hardware/GPU plan, budget pitch, tiered-automation roadmap. |
+| `Editor_Behavior_Capture_Research_and_Implementation_Report.pdf` | 2026-11-02 | Capture-tool landscape (ActivityWatch, Screenpipe, Rewind, task mining), computer-use agent research (UI-TARS, OSWorld, AgentTrek), Premiere MCP bridges, the log-vs-record decision, the behavior-capture build and pilot plan. |

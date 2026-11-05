@@ -16,6 +16,26 @@ Entry template:
 
 ---
 
+## 2026-11-05 (UTC) — November engineering builds + research, ready for owner review
+
+- Issue: direct (owner instruction: "update everything over there")
+- PR: direct commits to main (branch protection still not enabled — owner manual step B pending)
+- What changed:
+  - `builds/reactcut-pilot/` — dead-stretch detection prototype: audio/video fusion scoring with confidence, keep-margins, FCP7 XML sequence + marker export, HTML review report, watch-folder mode. Verified end-to-end on synthetic media.
+  - `builds/behavior-capture/` — consent-gated editor telemetry: foreground logger (Win/macOS/Linux), ActivityWatch adapter, in-Premiere ExtendScript probe (14/14 harness checks), session merge engine with workbook write-back, Style Card generator for Claude context. Verified on a 2-editor × 2-day synthetic dataset.
+  - `builds/Editor_Tracker.xlsx` — measurement workbook: registry with consent gate, auto-filled session log, live style profiles, pilot KPIs + ROI, self-check Review (4/4 PASS). Ships with 7 labeled demo rows.
+  - `research/` — two formal reports: automated post-production pipeline research (2026-10-28) and editor behavior capture research & implementation (2026-11-02).
+  - `STATUS.md` — owner-review status with ROADMAP mapping, pilot proposal, and boss talk track.
+  - `DECISIONS/ADR-0002` — the `builds/` directory decision.
+- ADRs touched: ADR-0002 (created).
+- Risks / follow-ups:
+  - Both builds are verified on synthetic data only; first real 2h raw file + editor ground truth is the top validation gap.
+  - behavior-capture deployment needs premiere-pro-mcp on editor machines (MIT, `execute_extendscript`) or any CEP panel.
+  - Consent gate is enforced in code; the written consent artifact itself is an owner-side process.
+- Next action: owner picks 2 volunteer editors for the 2-week measured pilot (see STATUS §4).
+
+---
+
 ## 2026-10-15 (UTC) — Repo bootstrap: four-agent workspace architecture
 
 - Issue: direct

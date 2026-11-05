@@ -1,0 +1,56 @@
+{
+  "company": "Praper Media",
+  "version": "1.0.0",
+  "editors": [
+    {
+      "id": "E001",
+      "name": "Arjun (demo)",
+      "workstation": "WS-01",
+      "clients": ["Client A - Tech reviews"],
+      "nle": "Premiere Pro 2025",
+      "style_tags": ["audio-first", "marker-driven"],
+      "consented": true,
+      "notes": "Demo row - replace with real editors. consented must be true before any capture is processed."
+    },
+    {
+      "id": "E002",
+      "name": "Meera (demo)",
+      "workstation": "WS-02",
+      "clients": ["Client B - Fitness"],
+      "nle": "Premiere Pro 2025",
+      "style_tags": ["asset-heavy", "fast researcher"],
+      "consented": true,
+      "notes": "Demo row - replace with real editors."
+    }
+  ],
+  "site_classes": {
+    "asset_search": [
+      "storyblocks", "artlist", "envato", "pixabay", "pexels", "unsplash",
+      "epidemicsound", "motionarray", "videezy", "mixkit", "freepik",
+      "shutterstock", "getty", "mixkit", "soundstripe", "youtube.com/results",
+      "google.com/search", "youtube - search", "wikipedia"
+    ],
+    "tools": [
+      "chatgpt", "claude", "midjourney", "elevenlabs", "runway", "capcut",
+      "canva", "photoshop", "after effects", "adobe", "chatgpt -"
+    ],
+    "comms": [
+      "gmail", "outlook", "slack", "whatsapp", "discord", "teams", "zoom",
+      "notion", "trello", "google drive", "frame.io", "frame io", "dropbox"
+    ]
+  },
+  "browser_apps": ["chrome", "msedge", "firefox", "opera", "brave", "safari", "arc", "edge"],
+  "nle_apps": [
+    "premiere", "afterfx", "after effects", "photoshop", "audition",
+    "media encoder", "adobe media encoder", "davinci", "resolve", "final cut"
+  ],
+  "settings": {
+    "poll_seconds": 5,
+    "heartbeat_seconds": 60,
+    "session_gap_minutes": 20,
+    "dwell_cap_seconds": 130,
+    "data_root": "data",
+    "local_only": true,
+    "keystroke_logging": "never - window titles and app focus only in phase 1"
+  }
+}

@@ -30,6 +30,10 @@ creative-suites-ai-pipeline/
 ├─ scratchpad/             ← rough work zone (scratchpad0.txt lives here)
 ├─ common/                 ← cross-agent space: findings, questions-for-manas
 ├─ research/               ← external comparator (Claude/web) vs our own output
+│                            + formal research reports (PDF)
+├─ builds/                 ← owner-commissioned engineering artifacts (ADR-0002):
+│                            reactcut-pilot, behavior-capture, Editor_Tracker.xlsx
+├─ STATUS.md               ← owner-review status: what's built, verified, decided next
 ├─ agents/
 │  ├─ 01-hardware-compute/   ← Agent 1: compute, GPUs, RAM, network, health checks
 │  ├─ 02-media-intelligence/ ← Agent 2: media analysis, silence/boredom detection
