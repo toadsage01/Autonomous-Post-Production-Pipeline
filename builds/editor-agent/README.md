@@ -45,6 +45,8 @@ Tick these in order. The first block is the only thing blocking a real number.
       Ubuntu box or shared storage, never in git (`*.mp4` is ignored repo-wide).
 - [ ] **The editor's trimmed sequence as FCP7 XML.** In Premiere: select the sequence →
       File → Export → Final Cut Pro XML. The sequence must reference the same raw file.
+      Or just the editor's `.prproj`: `python -m editor_agent.prproj PROJECT.prproj --out data/NAME`
+      writes the ground truth directly. Done for S3E7 (`data/S3E7/`); its raw is still needed.
 - [ ] **Layout of that client's frame** (where the movie pane and facecam sit), as
       fractions `x,y,w,h`. reactcut's defaults assume movie left 70%, facecam right.
 - [ ] Then: 3–5 more raw + XML pairs from different clients to stop tuning to one file.
@@ -112,6 +114,14 @@ under 0.95 confidence, viewed its frames, and confirmed the trim in 4 turns for 
 $0.04. Synthetic data has no truly ambiguous segments, so this proves the loop and the
 measurement, not the agent's value. That needs the real data in Preps §1.
 
+## First real project: S3E7
+
+`results/S3E7-comparison.md` compares the editor's delivered S3E7 edit with the blind tests.
+The editor removed 15.3 min of a 48.2 min session in 300 gaps (median 1.5 s), and also
+switched layouts 187 times and cut the episode in and out 515 times. With reactcut's current
+1 s bins and padding, even perfect detection could recover only 62% of the editor's removed
+time; 0.1 s bins with tighter padding raise that ceiling to 88% (finding F-002).
+
 ## Files
 
 | path | role |
@@ -122,6 +132,8 @@ measurement, not the agent's value. That needs the real data in Preps §1.
 | `editor_agent/score.py` | parity metrics and the 75% gate |
 | `editor_agent/run.py` | the spike runner (both arms) |
 | `editor_agent/mcp_server.py` | same tools as a stdio MCP server |
+| `editor_agent/prproj.py` | editor's .prproj → ground truth + edit profile (+ `--xml` dump) |
+| `data/S3E7/` | first real editor project: .prproj, ground truth, profile |
 | `marketplace/` | Claude Code plugin marketplace (`reaction-trim`) |
 | `site/index.html` | status page for Vercel |
 

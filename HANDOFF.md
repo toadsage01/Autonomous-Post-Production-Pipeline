@@ -16,6 +16,25 @@ Entry template:
 
 ---
 
+## 2026-11-05 (UTC) — First real editor project (S3E7) extracted and compared with the blind tests
+
+- Issue: direct (owner: "check this .prproj, convert to XML, compare against the first blind test"; push without PR)
+- PR: none, direct push to branch `editor-agent` at owner's instruction
+- What changed:
+  - `builds/editor-agent/editor_agent/prproj.py` — reads a .prproj (gzip XML), resolves Sequence → Track → Clip → Media, writes the editor's removed ranges as ground truth plus an edit profile; optional `--xml` dump. Tested on a hand-built mini project.
+  - `score.geometry_ceiling` — best possible recall for a given detector bin size, padding and minimum trim.
+  - `builds/editor-agent/data/S3E7/` — S3_EP7.prproj (force-added; root .gitignore excludes *.prproj), ground truth (300 trims), profile.
+  - `builds/editor-agent/results/S3E7-comparison.md` — comparison matrix vs blind tests, task coverage, gap profile, ceilings.
+  - Status page and README updated; `common/findings.md` F-002 for lane 02.
+- ADRs touched: none.
+- Risks / follow-ups:
+  - Spike v1 has not run on S3E7: the raw `FROM S3 EP7 REACTION.mov` is not in the repo.
+  - reactcut geometry caps recall at 62.2% on this editor (F-002); parity needs finer bins.
+  - Layout switches (187) and episode in/out (515 clips) are uncovered tasks; multicam angles not decoded yet.
+- Next action: run spike v1 on the S3E7 raw with `--groundtruth data/S3E7/S3_EP7_groundtruth.json`, after lane 02 makes bin size and padding configurable.
+
+---
+
 ## 2026-11-05 (UTC) — Spike v1: Claude arbitration over reactcut + editor-parity scoring
 
 - Issue: direct (owner intent in `scratchpad/scratchpad1.txt`: 75%-of-an-editor agent on Claude's harness)
