@@ -67,3 +67,17 @@ Answers go into `inputs/` as new dated files (any format — fragments are fine)
 **Q-O-4.** Who besides you will read these repo docs (editors' leads, management)? Tone/depth calibration for README and SPEC.
 
 **Q-O-5.** Any existing ticketing/tracking the editors use (ClickUp, Notion, spreadsheets) that the pipeline's job queue should mirror or integrate with?
+
+## F. Pathway Gate-0 (blocking for the staged pathway, ADR-0003 — 2026-11-05)
+
+**Q-G-1.** Your note (scratchpad2.txt, 2026-11-05) sets the first early goal at **75% of a human editor**, developing toward 100%+. The pathway report operationalizes this as 80% of the mechanical/structural pass (the ~8h trim + assembly work), with creative finish staying human — the measurable proxy for "75% of an editor" that gates can score. Confirm this operationalization, or reweight the four benchmark axes: cut-point agreement (±0.5s), kept/killed recall, structural elements, blind second-editor review.
+
+**Q-G-2.** Pick the 2–3 reference editors for the Gate A benchmark and record their written consent in the workbook registry. This is the single blocking input for the whole pathway.
+
+**Q-G-3.** Those editors contribute 10 finished videos **with raw footage** (the editor's actual final cut = ground truth). Can you get this dataset assembled by Nov 21 so the benchmark lands Nov 28?
+
+**Q-G-4.** Two economics assumptions to confirm or correct: dev team INR 1.5L/month (2 engineers fully loaded) and editor fully-loaded cost INR 35,000/month. Every other number in the model derives from these two plus listed assumptions.
+
+**Q-G-5.** The pathway's end date for the standalone app is Apr 3, 2027, with intermediate gates producing sellable artifacts (detection engine, template engine, agentic refine loop). Is that date acceptable as the committed success date for the boss?
+
+**Q-G-6.** Your scratchpad2.txt note calls this repo your personal GitHub account ("you shouldn't write to it or publicize in the internal organization") — that reads as instructions for the external Claude session you're onboarding with read-only access. This pipeline session was set up with a GitHub App (write access) and your explicit "update everything over there", which is how the builds and reports landed here. Confirm this session's write access remains authorized, and that nothing from this repo gets re-posted to any internal org space. Related directive in the same note — a Vercel web page for status updates to your reporting manager — is noted for follow-up once the write policy is confirmed.

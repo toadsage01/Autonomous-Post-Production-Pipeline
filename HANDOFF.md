@@ -35,6 +35,25 @@ Entry template:
 
 ---
 
+## 2026-11-05 (UTC) — Pathway decision: competitor teardown, moat verification, staged plan (ADR-0003 proposed)
+
+- Issue: direct (owner: pathway indecision; INR 10k/copy budget; standalone-app end goal; "reverse engineer competitors" request)
+- PR: direct commits to main
+- What changed:
+  - `research/Pathway_Decision_Report.pdf`: 8-product teardown from official pricing pages (2 domain corrections: autocut.com, timebolt.io), frontier scan (EditDuet SIGGRAPH 2025, GLANCE MM 2026, LAVE IUI 2024, Adobe Premiere 26.5 + AI Assistant public beta — prep-only), moat check (no product clones a specific editor's style; Arsaze Tab = autocomplete-level; Imagen = color-only; Mosaic = bespoke enterprise), unit economics (INR 1,824/copy/month at 100 editors, marginal INR 324, break-even 16 editors, value ~1.7x ceiling), four gated stages to the standalone app (Apr 3, 2027) with a degradation ladder.
+  - `DECISIONS/ADR-0003`: the staged pathway, proposed.
+  - `common/questions-for-manas.md` §F: Gate-0 blocking questions (reference editors + consent, 10-video ground-truth dataset, 80% definition weights, two economics assumptions, committed date).
+  - `research/review-log.md` R-003: comparator entry for every load-bearing claim in the report.
+- ADRs touched: ADR-0003 (created, proposed).
+- Risks / follow-ups:
+  - Gate A (Nov 28) is blocked only on the owner's dataset: 10 finished videos + raw footage from 2-3 consented reference editors.
+  - Reverse-engineering verdict: study competitors from published surfaces (pricing, docs, MCP tool lists — invideo published its full agent surface); no decompiling. Recorded in report §4.3 and ADR-0003.
+  - Style-cloning (Stage B learning) is genuinely unsolved research; mitigated by the hand-tuned template fallback — the accepted program risk.
+  - New owner intent landed mid-session (scratchpad2.txt / scratchpad/scratchpad1.txt): early goal confirmed at ≥75% of a human editor rising toward 100%; a Vercel status page for the reporting manager is wanted; repo is the owner's personal account and must not be publicized to the internal org — write-policy confirmation for this session logged as Q-G-6.
+- Next action: owner answers Q-G-1..Q-G-6 (questions §F); dataset assembled by Nov 21; Gate A benchmark lands Nov 28.
+
+---
+
 ## 2026-11-05 (UTC) — Spike v1: Claude arbitration over reactcut + editor-parity scoring
 
 - Issue: direct (owner intent in `scratchpad/scratchpad1.txt`: 75%-of-an-editor agent on Claude's harness)
