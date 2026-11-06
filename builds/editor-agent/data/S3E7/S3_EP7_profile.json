@@ -1,0 +1,173 @@
+{
+ "sequence": "FROM S3 EP7",
+ "main_track": "Audio0",
+ "main_source": "FROM S3 EP7 REACTION.mov",
+ "raw_s": 2893.26,
+ "output_s": 1973.08,
+ "kept_ranges": 300,
+ "removed_s": 920.18,
+ "removed_share": 0.318,
+ "removed_gaps": 300,
+ "gap_length_s": {
+  "n": 300,
+  "min": 0.07,
+  "p10": 0.32,
+  "median": 1.5,
+  "p90": 8.32,
+  "max": 30.48
+ },
+ "kept_length_s": {
+  "n": 300,
+  "min": 0.48,
+  "p10": 1.38,
+  "median": 5.23,
+  "p90": 14.64,
+  "max": 34.85
+ },
+ "gap_bands": [
+  {
+   "band_s": "0-0.5",
+   "gaps": 61,
+   "share_of_removed": 0.02
+  },
+  {
+   "band_s": "0.5-1",
+   "gaps": 52,
+   "share_of_removed": 0.039
+  },
+  {
+   "band_s": "1-3",
+   "gaps": 86,
+   "share_of_removed": 0.161
+  },
+  {
+   "band_s": "3-10",
+   "gaps": 81,
+   "share_of_removed": 0.476
+  },
+  {
+   "band_s": "10-30",
+   "gaps": 19,
+   "share_of_removed": 0.271
+  },
+  {
+   "band_s": "30-120",
+   "gaps": 1,
+   "share_of_removed": 0.033
+  },
+  {
+   "band_s": "120-inf",
+   "gaps": 0,
+   "share_of_removed": 0.0
+  }
+ ],
+ "cuts_without_removal": 187,
+ "cuts_per_output_min": 14.8,
+ "chronological": true,
+ "tracks": [
+  {
+   "track": "Video0",
+   "clips": 988,
+   "cover_min": 32.88,
+   "sources": {
+    "media:From.S03E07.These.Fragile.Lives.(No Subtitles used for blur background).mp4": 985,
+    "media:From.S03E07.These.Fragile.Lives.mp4": 3
+   },
+   "effects": {
+    "Rounded Crop": 991,
+    "Motion": 988,
+    "Gaussian Blur (Legacy)": 988
+   }
+  },
+  {
+   "track": "Video1",
+   "clips": 515,
+   "cover_min": 16.1,
+   "sources": {
+    "media:From.S03E07.These.Fragile.Lives.mp4": 515
+   },
+   "effects": {
+    "Rounded Crop": 540,
+    "Motion": 515,
+    "Mosaic (Legacy)": 1
+   }
+  },
+  {
+   "track": "Video2",
+   "clips": 197,
+   "cover_min": 16.1,
+   "sources": {
+    "media:Graphic": 197
+   },
+   "effects": {
+    "Opacity": 197,
+    "Vector Motion": 197,
+    "Shape": 197
+   }
+  },
+  {
+   "track": "Video3",
+   "clips": 487,
+   "cover_min": 32.88,
+   "sources": {
+    "sequence:MULTICAM": 487
+   },
+   "effects": {}
+  },
+  {
+   "track": "Video4",
+   "clips": 7,
+   "cover_min": 1.5,
+   "sources": {
+    "media:Black Video": 7
+   },
+   "effects": {
+    "Transform": 7
+   }
+  },
+  {
+   "track": "Audio0",
+   "clips": 487,
+   "cover_min": 32.88,
+   "sources": {
+    "media:FROM S3 EP7 REACTION.mov": 487
+   },
+   "effects": {}
+  },
+  {
+   "track": "Audio1",
+   "clips": 517,
+   "cover_min": 16.17,
+   "sources": {
+    "media:From.S03E07.These.Fragile.Lives.mp4": 517
+   },
+   "effects": {
+    "AudioFilterComponent": 23
+   }
+  }
+ ],
+ "other_sequences": [
+  "BLUR",
+  "MAIN",
+  "MULTICAM",
+  "SPLIT"
+ ],
+ "recall_ceiling": {
+  "reactcut_today": {
+   "recall_ceiling": 0.622,
+   "gaps_reachable": 113
+  },
+  "bins_0.1s": {
+   "recall_ceiling": 0.777,
+   "gaps_reachable": 150
+  },
+  "bins_0.1s_tight_pad": {
+   "recall_ceiling": 0.883,
+   "gaps_reachable": 215
+  },
+  "word_level": {
+   "recall_ceiling": 0.95,
+   "gaps_reachable": 258
+  }
+ }
+}

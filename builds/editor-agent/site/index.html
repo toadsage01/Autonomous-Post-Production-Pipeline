@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Editor Agent Status</title>
+<meta name="description" content="Spike v1 status: Claude arbitration over reactcut, scored against editor cuts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the cut is drawn as a to-scale NLE timeline strip. */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --ink: #16181d; --muted: #5b6170; --rule: #dde0e6;
+  --accent: #3a4fd6; --clip-a: #6b7bea; --clip-r: #2f9a8a; --silence: #c9ccd4;
+  --ok: #1f7a4d; --warn: #9a6200; --bad: #b3261e;
+  --ok-bg: #e3f3ea; --warn-bg: #fbf0dc; --bad-bg: #fbe5e3;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111318; --surface: #191c23; --ink: #e8eaf0; --muted: #9aa0ae; --rule: #2a2e38;
+  --accent: #8d9bff; --clip-a: #7d8cf5; --clip-r: #3bb3a0; --silence: #3a3f4b;
+  --ok: #6fd39c; --warn: #f0b85a; --bad: #ff8a80;
+  --ok-bg: #16301f; --warn-bg: #33270f; --bad-bg: #3a1a18; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #191c23; --ink: #e8eaf0; --muted: #9aa0ae; --rule: #2a2e38;
+  --accent: #8d9bff; --clip-a: #7d8cf5; --clip-r: #3bb3a0; --silence: #3a3f4b;
+  --ok: #6fd39c; --warn: #f0b85a; --bad: #ff8a80;
+  --ok-bg: #16301f; --warn-bg: #33270f; --bad-bg: #3a1a18; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--f-body); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--f-display); font-stretch: 85%; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 750; }
+h2 { font-size: 26px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 650; font-stretch: 95%; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 18px; color: var(--muted); }
+section { display: grid; gap: 20px; }
+header { display: grid; gap: 16px; }
+.tc { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* status list */
+.status { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+.status li { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 18px; border-top: 1px solid var(--rule); align-items: baseline; }
+.status li:first-child { border-top: 0; }
+.status ul { margin: 0; padding: 0; }
+.status .what { font-weight: 600; min-width: 0; }
+.status .why { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.pill { font: 500 12px/1 var(--f-mono); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.warn { color: var(--warn); background: var(--warn-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+
+/* metric row */
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.metric { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.metric b { font: 600 24px/1.1 var(--f-mono); font-variant-numeric: tabular-nums; }
+.metric span { font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* timeline */
+.nle { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px 12px; display: grid; gap: 8px; overflow-x: auto; }
+.nle-inner { min-width: 560px; display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; }
+.row .lbl { font: 500 12px/1.2 var(--f-mono); color: var(--muted); }
+.lane { position: relative; height: 26px; background: color-mix(in srgb, var(--rule) 45%, transparent); border-radius: 3px; }
+.seg { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.seg.shot { border-right: 1px solid var(--bg); background: color-mix(in srgb, var(--muted) 22%, transparent); font: 500 11px/26px var(--f-mono); color: var(--ink); padding-left: 6px; }
+.seg.dead { background: repeating-linear-gradient(135deg, var(--silence) 0 4px, transparent 4px 8px); }
+.seg.a { background: var(--clip-a); }
+.seg.r { background: var(--clip-r); }
+.seg.sp { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.seg.rev { background: transparent; border: 2px solid var(--clip-a); box-sizing: border-box; font: 500 11px/22px var(--f-mono); color: var(--ink); padding-left: 6px; white-space: nowrap; overflow: hidden; }
+.ruler { position: relative; height: 18px; font: 400 11px/18px var(--f-mono); color: var(--muted); }
+.ruler span { position: absolute; transform: translateX(-50%); }
+.ruler span:first-child { transform: none; }
+.ruler span:last-child { transform: translateX(-100%); }
+.caption { font-size: 14px; color: var(--muted); }
+
+/* pipeline */
+.pipe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; padding: 0; }
+.pipe li { list-style: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; font-size: 14px; }
+.pipe li + li::before { content: "→"; color: var(--muted); margin-right: 8px; margin-left: -2px; }
+
+/* phases */
+.phases { margin: 0; padding: 0; display: grid; gap: 0; counter-reset: ph; }
+.phases li { list-style: none; display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); }
+.phases li:last-child { border-bottom: 1px solid var(--rule); }
+.phases .when { font: 500 13px/1.5 var(--f-mono); color: var(--accent); }
+.phases .body { display: grid; gap: 6px; min-width: 0; }
+.phases .body p { color: var(--muted); }
+@media (max-width: 560px) { .phases li { grid-template-columns: 1fr; gap: 6px; } }
+
+/* decisions */
+.decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.decisions div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.decisions p { color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) { .decisions { grid-template-columns: 1fr; } }
+
+/* asks table */
+.tbl { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 12px 16px; border-top: 1px solid var(--rule); vertical-align: top; }
+thead th { border-top: 0; font: 500 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.who { white-space: nowrap; color: var(--muted); }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bars { display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.bar { display: grid; grid-template-columns: minmax(0, 260px) 1fr 56px; gap: 12px; align-items: center; font-size: 14px; }
+.bar .track { position: relative; height: 14px; background: color-mix(in srgb, var(--rule) 45%, transparent); border-radius: 3px; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--clip-a); border-radius: 3px; }
+.bar .fill.low { background: var(--bad); }
+.bar .gate { position: absolute; top: -4px; bottom: -4px; left: 75%; width: 2px; background: var(--ink); }
+.bar b { font: 600 14px/1 var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.bars .legend { font: 400 12px/1.4 var(--f-mono); color: var(--muted); }
+@media (max-width: 560px) { .bar { grid-template-columns: 1fr 52px; } .bar .track { grid-column: 1 / -1; grid-row: 2; } .bar b { grid-row: 1; grid-column: 2; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Reaction-video trimming · Spike v1 · updated 5 Nov 2026</div>
+  <h1>The trimming agent runs end to end. The 75% number now needs one real raw file and the editor's cut.</h1>
+  <p class="lede">Editors spend about 8 hours trimming dead air out of every 2-hour reaction raw. Our detector proposes the cuts. A Claude agent decides only the segments the detector is unsure about. Every run is scored against what a real editor removed, and Premiere gets a rough cut it can import.</p>
+</header>
+
+<section class="status" aria-label="Workstream status">
+  <ul>
+    <li><span class="what">Dead-stretch detector (reactcut)</span><span class="pill ok">Working</span>
+      <span class="why">Fuses speech, movie-pane motion, facecam motion and black frames. Exports Premiere XML.</span></li>
+    <li><span class="what">Claude review of uncertain segments</span><span class="pill ok">Working</span>
+      <span class="why">Looks at frames, decides keep or trim. A guard stops it from ever cutting reactor speech.</span></li>
+    <li><span class="what">Scoring against the editor's own cut</span><span class="pill ok">Working</span>
+      <span class="why">Reads the editor's Premiere export and reports both arms side by side.</span></li>
+    <li><span class="what">Editor ground truth from a real project (S3E7)</span><span class="pill ok">Extracted</span>
+      <span class="why">300 trims read straight from the editor's Premiere project file.</span></li>
+    <li><span class="what">First real measurement</span><span class="pill bad">Needs raw file</span>
+      <span class="why">Needs the 48-minute S3E7 reaction recording to run the pipeline against that ground truth.</span></li>
+    <li><span class="what">Sending frames to the model</span><span class="pill warn">Needs sign-off</span>
+      <span class="why">Low-res stills of uncertain segments only. A text-only mode exists if clients object.</span></li>
+    <li><span class="what">Word-level transcripts for tighter cut points</span><span class="pill warn">Blocked</span>
+      <span class="why">The model host is blocked in the cloud environment; runs on the local GPU box instead.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-target">
+  <div class="eyebrow">Target</div>
+  <h2 id="h-target">What "75% of a human editor" means for this pass</h2>
+  <div class="decisions">
+    <div><h3>Dead time found ≥ 75%</h3><p>Of the time the editor removed from a raw, the pipeline must remove at least three quarters.</p></div>
+    <div><h3>False cuts ≤ 1%</h3><p>Time the pipeline removes that the editor kept must stay under 1% of kept time. Cutting a real reaction costs more trust than leaving a dull second in.</p></div>
+    <div><h3>Two arms, every run</h3><p>Detector alone versus detector plus agent. The agent stays only if it moves the numbers on real footage.</p></div>
+    <div><h3>Then finish time</h3><p>With two pilot editors, measure minutes saved per raw hour. That is the number the business feels.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-runs">
+  <div class="eyebrow">Evidence</div>
+  <h2 id="h-runs">Synthetic run</h2>
+  <div class="nle" role="img" aria-label="60 second synthetic reaction raw. The editor removes 8 to 14 and 26 to 38 seconds. The detector removes 9.25 to 13.65 and 27.25 to 36.65 seconds. The agent reviewed the second trim and confirmed it. No speech was cut.">
+    <div class="nle-inner">
+      <div class="row"><span class="lbl">SPEECH</span>
+        <div class="lane">
+          <div class="seg sp" style="left:0;width:13.33%"></div>
+          <div class="seg sp" style="left:33.33%;width:10%"></div>
+          <div class="seg sp" style="left:63.33%;width:16.67%"></div>
+          <div class="seg sp" style="left:90%;width:10%"></div>
+        </div></div>
+      <div class="row"><span class="lbl">EDITOR CUT</span>
+        <div class="lane">
+          <div class="seg r" style="left:13.33%;width:10%"></div>
+          <div class="seg r" style="left:43.33%;width:20%"></div>
+        </div></div>
+      <div class="row"><span class="lbl">DETECTOR</span>
+        <div class="lane">
+          <div class="seg a" style="left:15.42%;width:7.33%"></div>
+          <div class="seg a" style="left:45.42%;width:15.67%"></div>
+        </div></div>
+      <div class="row"><span class="lbl">AGENT</span>
+        <div class="lane">
+          <div class="seg rev" style="left:45.42%;width:15.67%">confirmed</div>
+        </div></div>
+      <div class="row"><span></span>
+        <div class="ruler tc"><span style="left:0">00:00:00:00</span><span style="left:25%">00:00:15:00</span><span style="left:50%">00:00:30:00</span><span style="left:75%">00:00:45:00</span><span style="left:100%">00:01:00:00</span></div></div>
+    </div>
+  </div>
+  <p class="caption">Teal shows what the editor removed and blue shows what the pipeline removed. The detector stops short at the edges on purpose, padding around speech. The agent reviewed the one uncertain segment, saw static then a black movie pane and a frozen facecam, and confirmed the cut. Synthetic footage has no truly ambiguous moments, so this proves the loop and the scoring, not the agent's value.</p>
+  <div class="metrics">
+    <div class="metric"><b>76.7%</b><span>Editor's dead time found</span></div>
+    <div class="metric"><b>0.0 s</b><span>False cuts</span></div>
+    <div class="metric"><b>$0.04</b><span>Agent cost, 4 turns</span></div>
+    <div class="metric"><b>5 / 5</b><span>Regression tests passing</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-real">
+  <div class="eyebrow">First real project</div>
+  <h2 id="h-real">S3E7: what the editor did versus what we tested</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Blind test 1</th><th>Spike v1 test</th><th>Editor, S3E7</th></tr></thead>
+    <tbody>
+      <tr><td>Input</td><td>20 s synthetic</td><td>60 s synthetic reaction</td><td>48.2 min reaction + 48.8 min episode</td></tr>
+      <tr><td>Output</td><td>11.5 s</td><td>46 s</td><td>32.9 min, 3,198 clips on 7 tracks</td></tr>
+      <tr><td>Removed</td><td>8.5 s in 2 gaps</td><td>18 s in 2 gaps</td><td>15.3 min in 300 gaps, median 1.5 s</td></tr>
+      <tr><td>Layout switches</td><td>–</td><td>–</td><td>187</td></tr>
+      <tr><td>Episode in and out</td><td>–</td><td>–</td><td>515 clips, on screen 16.1 of 32.9 min</td></tr>
+      <tr><td>Styling</td><td>–</td><td>–</td><td>Blurred background, ~1,500 rounded crops, 197 frame graphics</td></tr>
+      <tr><td>Score</td><td>0.993 kept overlap</td><td>76.7% found, 0 false cuts</td><td>Reference</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Best possible share of the editor's trims, by detector precision</h3>
+  <div class="bars" role="img" aria-label="Recall ceiling on the S3E7 editor's trims: 62.2% with today's 1 second steps, 77.7% with 0.1 second steps, 88.3% with tighter padding, 95% with word-level edges. The target is 75%.">
+    <div class="bar"><span>Today: 1 s steps, 0.25/0.35 s padding</span><div class="track"><div class="fill low" style="width:62.2%"></div><div class="gate"></div></div><b>62.2%</b></div>
+    <div class="bar"><span>0.1 s steps, same padding</span><div class="track"><div class="fill" style="width:77.7%"></div><div class="gate"></div></div><b>77.7%</b></div>
+    <div class="bar"><span>0.1 s steps, 0.10/0.15 s padding</span><div class="track"><div class="fill" style="width:88.3%"></div><div class="gate"></div></div><b>88.3%</b></div>
+    <div class="bar"><span>Word-level edges</span><div class="track"><div class="fill" style="width:95.0%"></div><div class="gate"></div></div><b>95.0%</b></div>
+    <span class="legend">Vertical line: 75% target. Assumes the detector agrees with the editor on where every dead stretch is.</span>
+  </div>
+  <p class="caption">Even with perfect detection, today's 1-second analysis steps and padding could recover only 62% of what this editor removed. Finer steps lift that ceiling past the target. Trimming is also one of four jobs in this edit: layout switches and episode cuts are as frequent and not yet covered.</p>
+</section>
+
+<section aria-labelledby="h-path">
+  <div class="eyebrow">Plan</div>
+  <h2 id="h-path">Next steps</h2>
+  <ol class="phases">
+    <li><span class="when">This week</span><div class="body"><h3>First real number</h3>
+      <p>Make the detector's analysis steps finer, then run the S3E7 raw against the editor's ground truth through both arms.</p></div></li>
+    <li><span class="when">Week 2</span><div class="body"><h3>Five clients, tuned</h3>
+      <p>Add 3–5 more raw and XML pairs from different clients. Tune the review threshold and layouts, and add word-level cut snapping on the GPU box.</p></div></li>
+    <li><span class="when">Weeks 2–3</span><div class="body"><h3>Per-editor style</h3>
+      <p>Feed each editor's Style Card from behavior capture into the agent, and score per editor.</p></div></li>
+    <li><span class="when">Weeks 3–4</span><div class="body"><h3>Two-editor pilot</h3>
+      <p>Editors use the rough cuts on live work. Measure minutes saved and how often they undo a cut.</p></div></li>
+    <li><span class="when">After parity</span><div class="body"><h3>Next editing pass</h3>
+      <p>Move past trimming to selecting and assembling reaction moments, with its own parity metric.</p></div></li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-asks">
+  <div class="eyebrow">Unblock</div>
+  <h2 id="h-asks">What's needed</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Unblocks</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td>The raw S3E7 reaction recording (48 min) on the GPU box</td><td>First real parity number</td><td class="who">Manas</td></tr>
+      <tr><td>Decide whether low-res frames of uncertain segments may go to the model</td><td>Agent with vision, or text-only mode</td><td class="who">Manas</td></tr>
+      <tr><td>Two pilot editors with consent</td><td>Finish-time measurement and Style Cards</td><td class="who">Manas</td></tr>
+      <tr><td>Accept ADR-0003</td><td>Merging the spike into main</td><td class="who">Manas</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>Source: <span class="tc">builds/editor-agent/site/index.html</span> on branch <span class="tc">editor-agent</span>. Edit and push to update this page.</footer>
+</div>
+</body>
+</html>

@@ -16,6 +16,25 @@ Entry template:
 
 ---
 
+## 2026-11-05 (UTC) — First real editor project (S3E7) extracted and compared with the blind tests
+
+- Issue: direct (owner: "check this .prproj, convert to XML, compare against the first blind test"; push without PR)
+- PR: none, direct push to branch `editor-agent` at owner's instruction
+- What changed:
+  - `builds/editor-agent/editor_agent/prproj.py` — reads a .prproj (gzip XML), resolves Sequence → Track → Clip → Media, writes the editor's removed ranges as ground truth plus an edit profile; optional `--xml` dump. Tested on a hand-built mini project.
+  - `score.geometry_ceiling` — best possible recall for a given detector bin size, padding and minimum trim.
+  - `builds/editor-agent/data/S3E7/` — S3_EP7.prproj (force-added; root .gitignore excludes *.prproj), ground truth (300 trims), profile.
+  - `builds/editor-agent/results/S3E7-comparison.md` — comparison matrix vs blind tests, task coverage, gap profile, ceilings.
+  - Status page and README updated; `common/findings.md` F-002 for lane 02.
+- ADRs touched: none.
+- Risks / follow-ups:
+  - Spike v1 has not run on S3E7: the raw `FROM S3 EP7 REACTION.mov` is not in the repo.
+  - reactcut geometry caps recall at 62.2% on this editor (F-002); parity needs finer bins.
+  - Layout switches (187) and episode in/out (515 clips) are uncovered tasks; multicam angles not decoded yet.
+- Next action: run spike v1 on the S3E7 raw with `--groundtruth data/S3E7/S3_EP7_groundtruth.json`, after lane 02 makes bin size and padding configurable.
+
+---
+
 ## 2026-11-05 (UTC) — Pathway decision: competitor teardown, moat verification, staged plan (ADR-0003 proposed)
 
 - Issue: direct (owner: pathway indecision; INR 10k/copy budget; standalone-app end goal; "reverse engineer competitors" request)
@@ -32,6 +51,24 @@ Entry template:
   - Style-cloning (Stage B learning) is genuinely unsolved research; mitigated by the hand-tuned template fallback — the accepted program risk.
   - New owner intent landed mid-session (scratchpad2.txt / scratchpad/scratchpad1.txt): early goal confirmed at ≥75% of a human editor rising toward 100%; a Vercel status page for the reporting manager is wanted; repo is the owner's personal account and must not be publicized to the internal org — write-policy confirmation for this session logged as Q-G-6.
 - Next action: owner answers Q-G-1..Q-G-6 (questions §F); dataset assembled by Nov 21; Gate A benchmark lands Nov 28.
+
+---
+
+## 2026-11-05 (UTC) — Spike v1: Claude arbitration over reactcut + editor-parity scoring
+
+- Issue: direct (owner intent in `scratchpad/scratchpad1.txt`: 75%-of-an-editor agent on Claude's harness)
+- PR: branch `editor-agent` (not merged)
+- What changed:
+  - `builds/editor-agent/` — spike v1: reactcut-pilot as detector (read-only), Claude Agent SDK tier that decides only low-confidence segments (signals + optional 6-frame contact sheets), speech guard, ground-truth parser for the editor's Premiere FCP7 XML, parity scorer (recall >= 0.75, false cuts <= 1%), runner reporting detector vs detector+agent, stdio MCP server, plugin marketplace (`reaction-trim`), Vercel status page, prep checklist README. 5 tests, lint clean.
+  - `results/synthetic-v1.json` — both arms recall 0.767 / 0 false cuts on the synthetic raw; agent reviewed 1 segment, confirmed the trim, 4 turns, ~$0.04.
+  - `.claude/hooks/session-start.sh` + `.claude/settings.json` — cloud sessions rebuild the root `.venv` from the repo.
+  - `DECISIONS/ADR-0003` (proposed); ADR index now lists 0002 and 0003.
+- ADRs touched: ADR-0003 (created, proposed).
+- Risks / follow-ups:
+  - Synthetic data only; the agent tier's value is unmeasured until a real raw + editor XML runs.
+  - Frames go to the Anthropic API when enabled; needs client-privacy sign-off (Q-O-3) or `--no-frames`.
+  - huggingface.co blocked in the cloud environment; ASR word snapping waits on network or the local box.
+- Next action: owner provides one trimmed raw + the editor's FCP7 XML export (see `builds/editor-agent/README.md` Preps §1).
 
 ---
 

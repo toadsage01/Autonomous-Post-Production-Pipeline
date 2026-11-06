@@ -1,0 +1,50 @@
+{
+  "run": "spike v1 on reactcut-pilot synthetic reaction raw (60 s)",
+  "date": "2026-11-05",
+  "groundtruth": "fixtures/synthetic_groundtruth.json",
+  "review_threshold": 0.95,
+  "frames_sent": true,
+  "arms": {
+    "detector": {
+      "dead_time_recall": 0.767,
+      "trim_precision": 1.0,
+      "false_cut_s": 0.0,
+      "false_cut_rate": 0.0,
+      "editor_removed_s": 18.0,
+      "pipeline_removed_s": 13.8,
+      "parity_pass": true
+    },
+    "detector+agent": {
+      "dead_time_recall": 0.767,
+      "trim_precision": 1.0,
+      "false_cut_s": 0.0,
+      "false_cut_rate": 0.0,
+      "editor_removed_s": 18.0,
+      "pipeline_removed_s": 13.8,
+      "parity_pass": true
+    }
+  },
+  "reviewed_segments": [
+    {
+      "index": 3,
+      "start": 27.25,
+      "end": 36.65,
+      "action": "trim",
+      "confidence": 0.931
+    }
+  ],
+  "agent_decisions": [
+    {
+      "index": 3,
+      "action": "trim",
+      "reason": "Movie pane is TV static and then black. The facecam holds the same frozen shocked expression in every frame, with no speech and almost no face motion (0.003), so this is dead air, not a live reaction."
+    }
+  ],
+  "agent_rejections": [],
+  "agent_result": {
+    "turns": 4,
+    "cost_usd": 0.042397199999999996,
+    "is_error": false
+  },
+  "agent_summary": "I trimmed segment 3 (27.25\u201336.65s), the only one under review, and the submission went through with no rejections. In that stretch the movie pane shows TV static and then goes black, while the facecam holds the same shocked expression with no speech and almost no movement. That makes it dead air rather than a live reaction, and the four segments that weren't under review stay as the detector set them."
+}

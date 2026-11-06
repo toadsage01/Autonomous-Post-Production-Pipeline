@@ -1,0 +1,13 @@
+[project]
+name = "editor-agent"
+version = "0.2.0"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["editor_agent"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
