@@ -33,3 +33,4 @@ Concrete next actions the decision creates.
 | [ADR-0001](ADR-0001-workspace-operating-model.md) | Four-plane workspace operating model with 4 agent sub-trees | accepted |
 | [ADR-0002](ADR-0002-november-engineering-builds.md) | Owner-commissioned engineering builds under `builds/` | accepted |
 | [ADR-0003](ADR-0003-claude-arbitration-spike.md) | Claude arbitration tier over reactcut, measured against editor cuts | proposed |
+| [ADR-0004](ADR-0004-staged-pathway-ai-editor-copy.md) | Staged pathway to the AI editor-copy application (gates + degradation ladder) | proposed |

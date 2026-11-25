@@ -68,7 +68,7 @@ Answers go into `inputs/` as new dated files (any format — fragments are fine)
 
 **Q-O-5.** Any existing ticketing/tracking the editors use (ClickUp, Notion, spreadsheets) that the pipeline's job queue should mirror or integrate with?
 
-## F. Pathway Gate-0 (blocking for the staged pathway, ADR-0003 — 2026-11-05)
+## F. Pathway Gate-0 (blocking for the staged pathway, ADR-0004 — 2026-11-05; goal escalated 2026-11-25 to full autonomy, see research/claude-context-pack-2026-11-25.md)
 
 **Q-G-1.** Your note (scratchpad2.txt, 2026-11-05) sets the first early goal at **75% of a human editor**, developing toward 100%+. The pathway report operationalizes this as 80% of the mechanical/structural pass (the ~8h trim + assembly work), with creative finish staying human — the measurable proxy for "75% of an editor" that gates can score. Confirm this operationalization, or reweight the four benchmark axes: cut-point agreement (±0.5s), kept/killed recall, structural elements, blind second-editor review.
 

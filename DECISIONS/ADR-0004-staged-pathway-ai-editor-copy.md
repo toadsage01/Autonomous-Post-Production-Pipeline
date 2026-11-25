@@ -1,7 +1,7 @@
-# ADR-0003: Staged pathway to the AI editor-copy application (gates + degradation ladder)
+# ADR-0004: Staged pathway to the AI editor-copy application (gates + degradation ladder)
 
-- Date: 2026-11-05 (UTC)
-- Status: proposed (Gate-0 owner confirmation pending — see `common/questions-for-manas.md` §F)
+- Date: 2026-11-05 (UTC); renumbered 2026-11-25 from ADR-0003 to resolve a numbering collision with `ADR-0003-claude-arbitration-spike.md` (the spike ADR is load-bearing in active sign-offs and keeps the number).
+- Status: proposed (Gate-0 owner confirmation pending — see `common/questions-for-manas.md` §F; goal escalated 2026-11-25 to a fully autonomous editor trained on owned project data — see `research/claude-context-pack-2026-11-25.md`; dates need re-baselining)
 
 ## Context
 

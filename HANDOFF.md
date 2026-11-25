@@ -16,6 +16,23 @@ Entry template:
 
 ---
 
+## 2026-11-25 (UTC) — Goal escalation to full autonomy: Claude context pack + market/technique delta (ADR renumber)
+
+- Issue: direct (owner: plan changed from trim assistants to a fully autonomous editor trained on owned data; asked for a paste-ready Claude Pro context pack before the plan expires ~Nov 30)
+- PR: direct commits to main
+- What changed:
+  - `research/claude-context-pack-2026-11-25.md` — the master context pack for Claude Pro sessions: mission change, asset inventory (raw + .prproj corpus = moat), current program state (spike v1, S3E7 findings, F-002), verified 3-week market delta, technique scan (WeVisCut arXiv 2610.38352, Gemini per-pass costs, QLoRA-on-16GB feasibility, retrieval-over-past-projects = open field), prioritized research agenda, 5-day sprint (Nov 25-30), feature-inventory protocol with 16 seeded features, kickoff prompt.
+  - ADR collision resolved: my pathway ADR renumbered ADR-0003 -> ADR-0004 (the claude-arbitration-spike ADR-0003 is load-bearing in the spike README sign-offs and keeps its number). DECISIONS index and live references updated; append-only logs untouched.
+  - Market delta (verified 2026-11-25): nobody trains on video edit history yet; perimeter building fast — Ponder (style cards, "you don't train a model"), AutoEdit "Project DNA" (prproj pattern mining, affiliate-documented only), Cardboard .prproj import (Nov 2), Arsaze Tab learn-from-my-edits, Mosaic Motion GVA, Lemonpeel Mumbai USD 1M pre-seed; Adobe Premiere 27.0 (MAX, Nov 10) previewed local MCP for native project files — private beta early 2027. Window for a trained-on-your-projects editor: quarters, not years.
+- ADRs touched: ADR-0004 (renumbered from ADR-0003, status note updated).
+- Risks / follow-ups:
+  - The 5-day sprint depends on owner inputs: S3E7 raw .mov access, 2-3 more .prproj files for the four-job validation, client-privacy sign-off for frames-to-API.
+  - Adobe's local-MCP private beta (early 2027) is the moat clock — any agent vendor could bolt "learn from your project files" once it ships.
+  - Dates in ADR-0004/Pathway report need re-baselining against the escalated goal (the pack's Day-5 deliverable includes this).
+- Next action: owner pastes `research/claude-context-pack-2026-11-25.md` into Claude Pro and runs Day 1 of the sprint; raw S3E7 file to the box converts every synthetic number into a real one.
+
+---
+
 ## 2026-11-05 (UTC) — First real editor project (S3E7) extracted and compared with the blind tests
 
 - Issue: direct (owner: "check this .prproj, convert to XML, compare against the first blind test"; push without PR)
